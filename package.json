@@ -1,0 +1,61 @@
+{
+  "name": "n8n-nodes-grumi",
+  "version": "0.1.0",
+  "description": "n8n node for Grumi: clean email lists by checking domains (existence, mail servers, disposable, parked, typos). Only domains leave your workflow, never addresses.",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "grumi",
+    "email",
+    "email-validation",
+    "email-verification",
+    "list-cleaning",
+    "privacy",
+    "gdpr"
+  ],
+  "license": "MIT",
+  "homepage": "https://grumi.app/developers/",
+  "author": {
+    "name": "Grumi",
+    "email": "hello@grumi.app"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teunardio/n8n-nodes-grumi.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/copy-icons.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run && tsc -p tsconfig.json",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES",
+    "CHANGELOG.md"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/GrumiApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Grumi/Grumi.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "n8n-workflow": "^2.49.6",
+    "typescript": "~5.9",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

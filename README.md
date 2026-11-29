@@ -60,6 +60,12 @@ Each item keeps its original JSON and gets a `grumi` field:
 - Google Sheets (new row) > **Grumi: Check Emails** > IF `{{ $json.grumi.status }}` is `invalid` > skip, else add to your CRM.
 - Webhook from a signup form > **Grumi: Check Emails** > if `grumi.suggestion` is set, ask the user "did you mean ...?".
 
+## Related
+
+- [grumi.app](https://grumi.app): the hosted list cleaner, where you create the API key and buy credits.
+- [grumi-check](https://github.com/teunardio/grumi-check): the same local checks and API client for your own JavaScript or TypeScript code.
+- [API documentation](https://grumi.app/developers/).
+
 ## Development
 
 ```
